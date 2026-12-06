@@ -1,0 +1,24 @@
+body.login .nwzac-login-footer-branding {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    z-index: 2;
+    text-align: center;
+    color: #6b6f75;
+    font-size: 13px;
+    line-height: 1.2;
+    pointer-events: none;
+}
+body.login .nwzac-login-footer-branding .nwzac-login-brand-name {
+    display: inline-block;
+    margin-left: 4px;
+    color: #323130;
+    font-family: "NIBWOZ Changa", "Changa", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+@media (max-width: 480px) {
+    body.login .nwzac-login-footer-branding { bottom: 12px; }
+}

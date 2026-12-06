@@ -1,0 +1,386 @@
+:root {
+    --nwzac-login-border: rgba(0, 0, 0, .10);
+    --nwzac-login-text: #1f1f1f;
+    --nwzac-login-muted: #5f6368;
+    --nwzac-login-surface: rgba(255, 255, 255, .96);
+}
+
+body.login {
+                min-height: 100vh;
+                margin: 0;
+                color: var(--nwzac-login-text);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+                padding-bottom: 72px;
+                box-sizing: border-box;
+            }
+
+            body.login #login {
+                width: min(var(--nwzac-login-width), calc(100% - 32px));
+                padding: 7vh 0 32px;
+                margin: 0 auto;
+                min-height: calc(100vh - 104px);
+                display: flex;
+                flex-direction: column;
+                justify-content: var(--nwzac-login-align, center);
+            }
+
+            body.login #login h1 {
+                margin: 0 0 22px;
+            }
+
+            body.login #loginform,
+            body.login #lostpasswordform,
+            body.login #registerform {
+                margin-top: 0;
+                padding: 28px;
+                overflow: visible;
+                background: var(--nwzac-login-surface);
+                border: 1px solid var(--nwzac-login-border);
+                border-radius: 16px;
+                box-shadow: var(--nwzac-login-shadow);
+            }
+
+            body.login form .input,
+            body.login input[type="text"],
+            body.login input[type="email"],
+            body.login input[type="password"] {
+                width: 100%;
+                min-height: 46px;
+                margin: 6px 0 16px;
+                padding: 9px 48px;
+                box-sizing: border-box;
+                color: var(--nwzac-login-text);
+                background: #fff;
+                border: 1px solid #c8ccd0;
+                border-radius: 8px;
+                box-shadow: none;
+                font-family: var(--nwzac-login-field-font, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif);
+                font-size: 16px;
+                line-height: 1.35;
+                text-align: center;
+                transition: border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+            }
+
+            body.login form .input::placeholder,
+            body.login input[type="text"]::placeholder,
+            body.login input[type="email"]::placeholder,
+            body.login input[type="password"]::placeholder {
+                text-align: center;
+                color: #777;
+                opacity: 1;
+            }
+
+            body.login form .input:focus,
+            body.login input[type="text"]:focus,
+            body.login input[type="email"]:focus,
+            body.login input[type="password"]:focus {
+                outline: none;
+                border-color: var(--nwzac-login-accent);
+                box-shadow: 0 0 0 2px color-mix(in srgb, var(--nwzac-login-accent) 22%, transparent);
+            }
+
+            body.login label {
+                color: #323130;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            body.login .wp-pwd {
+                position: relative;
+            }
+
+            body.login .button.wp-hide-pw {
+                top: 6px;
+                right: 4px;
+                min-width: 40px;
+                height: 46px;
+                color: var(--nwzac-login-muted);
+                border: 0;
+                background: transparent;
+                box-shadow: none;
+            }
+
+            body.login .button.wp-hide-pw:hover,
+            body.login .button.wp-hide-pw:focus {
+                color: var(--nwzac-login-accent);
+                box-shadow: none;
+            }
+
+            /*
+             * Form actions. WordPress floats “Remember Me” and the login
+             * button by default; the floats are removed to keep the controls
+             * visually inside the card.
+             */
+            body.login form .forgetmenot {
+                float: none !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                margin: 2px 0 14px !important;
+                text-align: center;
+            }
+
+            body.login form .forgetmenot label {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                margin: 0;
+                cursor: pointer;
+                line-height: 1.3;
+            }
+
+            body.login input[type="checkbox"] {
+                -webkit-appearance: none;
+                appearance: none;
+                display: inline-grid;
+                place-content: center;
+                width: 18px;
+                height: 18px;
+                min-width: 18px;
+                margin: 0 !important;
+                padding: 0;
+                border: 1px solid #8a8886;
+                border-radius: 4px;
+                background: #fff;
+                background-image: none;
+                box-shadow: none;
+                cursor: pointer;
+                transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+            }
+
+            body.login input[type="checkbox"]:checked {
+                border-color: var(--nwzac-login-accent);
+                background-color: var(--nwzac-login-accent);
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: 12px 12px;
+            }
+
+            /* WordPress adds its own :checked::before tick; use the SVG above only. */
+            body.login input[type="checkbox"]:checked::before {
+                content: none !important;
+                display: none !important;
+            }
+
+            body.login input[type="checkbox"]:focus {
+                border-color: var(--nwzac-login-accent);
+                box-shadow: 0 0 0 2px color-mix(in srgb, var(--nwzac-login-accent) 22%, transparent);
+            }
+
+            body.login input[type="checkbox"]:disabled {
+                cursor: not-allowed;
+                opacity: .55;
+            }
+
+            body.login .pw-weak label {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                line-height: 1.4;
+            }
+
+            body.login .pw-weak input[type="checkbox"] {
+                flex: 0 0 16px;
+                width: 16px;
+                height: 16px;
+                min-width: 16px;
+                border-radius: 3px;
+                background-size: 10px 10px;
+            }
+
+            body.login form p.submit {
+                float: none !important;
+                clear: both !important;
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+                text-align: center;
+            }
+
+            body.login .button-primary {
+                float: none !important;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 132px;
+                min-height: 42px;
+                padding: 0 22px;
+                color: #fff;
+                background: var(--nwzac-login-accent);
+                border: 1px solid var(--nwzac-login-accent);
+                border-radius: 8px;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 1;
+                text-shadow: none;
+                cursor: pointer;
+                transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease, transform .08s ease;
+            }
+
+            /* Secondary form buttons, such as "Generate Password". */
+            body.login #login form .button:not(.button-primary):not(.wp-hide-pw) {
+                float: none !important;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 132px;
+                min-height: 42px;
+                padding: 0 20px;
+                box-sizing: border-box;
+                color: var(--nwzac-login-accent);
+                background: #fff;
+                border: 1px solid var(--nwzac-login-accent);
+                border-radius: 8px;
+                box-shadow: none;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 1;
+                text-shadow: none;
+                cursor: pointer;
+                transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease, transform .08s ease;
+            }
+
+            body.login #login form .button:not(.button-primary):not(.wp-hide-pw):hover {
+                color: var(--nwzac-login-accent);
+                background: color-mix(in srgb, var(--nwzac-login-accent) 7%, #fff);
+                border-color: var(--nwzac-login-accent);
+            }
+
+            body.login #login form .button:not(.button-primary):not(.wp-hide-pw):focus {
+                color: var(--nwzac-login-accent);
+                border-color: var(--nwzac-login-accent);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--nwzac-login-accent) 20%, transparent);
+                outline: none;
+            }
+
+            body.login #login form .button:not(.button-primary):not(.wp-hide-pw):active {
+                transform: translateY(1px);
+            }
+
+            body.login .button-primary:hover {
+                color: #fff;
+                background: color-mix(in srgb, var(--nwzac-login-accent) 90%, #000);
+                border-color: color-mix(in srgb, var(--nwzac-login-accent) 90%, #000);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, .14);
+            }
+
+            body.login .button-primary:focus {
+                color: #fff;
+                background: var(--nwzac-login-accent);
+                border-color: var(--nwzac-login-accent);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--nwzac-login-accent) 24%, transparent);
+                outline: none;
+            }
+
+            body.login .button-primary:active {
+                color: #fff;
+                transform: translateY(1px);
+                box-shadow: 0 1px 2px rgba(0, 0, 0, .10);
+            }
+
+            body.login #nav,
+            body.login #backtoblog,
+            body.login .privacy-policy-page-link {
+                margin-left: 0;
+                margin-right: 0;
+                text-align: center;
+            }
+
+            body.login #nav a,
+            body.login #backtoblog a,
+            body.login .privacy-policy-page-link a {
+                color: var(--nwzac-login-muted);
+                text-decoration: none;
+            }
+
+            body.login #nav a:hover,
+            body.login #backtoblog a:hover,
+            body.login .privacy-policy-page-link a:hover {
+                color: var(--nwzac-login-accent);
+            }
+
+            body.login .message,
+            body.login #login_error,
+            body.login .success {
+                margin: 0 0 16px;
+                padding: 14px 16px;
+                border-width: 0 0 0 4px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, .96);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+            }
+
+            body.login .message,
+            body.login .success {
+                border-left-color: var(--nwzac-login-accent);
+            }
+
+            body.login #login_error {
+                border-left-color: #c42b1c;
+            }
+
+            body.login .language-switcher {
+                margin: 20px auto 72px;
+                position: relative;
+                z-index: 1;
+            }
+
+            body.login .language-switcher select {
+                min-height: 46px;
+                border: 1px solid #c8ccd0;
+                border-radius: 8px;
+                background-color: #fff;
+                box-shadow: none;
+                transition: border-color .14s ease, box-shadow .14s ease;
+            }
+
+            body.login .language-switcher select:focus {
+                border-color: var(--nwzac-login-accent);
+                box-shadow: 0 0 0 2px color-mix(in srgb, var(--nwzac-login-accent) 22%, transparent);
+                outline: none;
+            }
+
+            body.login .language-switcher .button {
+                min-height: 46px;
+                padding: 0 18px;
+                border: 1px solid var(--nwzac-login-accent);
+                border-radius: 8px;
+                background: #fff;
+                color: var(--nwzac-login-accent);
+                box-shadow: none;
+                font-weight: 500;
+                transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+            }
+
+            body.login .language-switcher .button:hover {
+                background: color-mix(in srgb, var(--nwzac-login-accent) 7%, #fff);
+                border-color: var(--nwzac-login-accent);
+                color: var(--nwzac-login-accent);
+            }
+
+            body.login .language-switcher .button:focus {
+                border-color: var(--nwzac-login-accent);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--nwzac-login-accent) 20%, transparent);
+                outline: none;
+            }
+
+            @media (max-width: 480px) {
+                body.login #login {
+                    width: calc(100% - 24px);
+                    padding-top: 24px;
+                    min-height: calc(100vh - 96px);
+                }
+
+                body.login #loginform,
+                body.login #lostpasswordform,
+                body.login #registerform {
+                    padding: 22px 18px;
+                    border-radius: 12px;
+                }
+
+            }

@@ -1,0 +1,9 @@
+/* NIBWOZ Admin Control — emphasis for uploader errors (Upload protection module). */
+.media-item .error,
+.media-item .error-div,
+.upload-error { font-weight: 600; }
+.media-item .error .filename,
+.media-item .error-div .filename { font-weight: 700; }
+.media-item .error p,
+.media-item .error-div p,
+.upload-error p { font-size: 14px; line-height: 1.5; }

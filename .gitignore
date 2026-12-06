@@ -1,0 +1,24 @@
+# Internal notes (pt-BR) and local test harness: kept in the source package, not in the repository.
+/docs/
+/tests/
+
+# Build output (release ZIPs are kept locally in dist/ and attached to GitHub releases)
+/dist/
+*.zip
+
+# Dependencies and tooling
+node_modules/
+vendor/
+.phpcs-cache
+
+# Logs and local settings
+*.log
+.env
+.env.*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

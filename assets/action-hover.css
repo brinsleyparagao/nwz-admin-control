@@ -1,0 +1,235 @@
+
+		:root {
+			--nwzac-hover-dark: #1d2327;
+			--nwzac-hover-dark-soft: rgba(29, 35, 39, 0.18);
+			--nwzac-hover-danger: #b32d2e;
+			--nwzac-hover-danger-dark: #8a2424;
+			--nwzac-hover-text: #ffffff;
+			--nwzac-row-action-gap: 5px;
+			--nwzac-action-hover-background: var(--nwzac-hover-dark);
+			--nwzac-action-hover-color: var(--nwzac-hover-text);
+			--nwzac-action-hover-border: var(--nwzac-hover-dark);
+			--nwzac-action-hover-shadow: none;
+			--nwzac-action-hover-decoration: none;
+			--nwzac-action-hover-decoration-color: currentColor;
+			--nwzac-action-danger-hover-background: var(--nwzac-hover-danger);
+			--nwzac-action-danger-hover-color: var(--nwzac-hover-text);
+			--nwzac-action-danger-hover-border: var(--nwzac-hover-danger);
+			--nwzac-action-danger-hover-shadow: none;
+			--nwzac-action-danger-hover-decoration: none;
+			--nwzac-action-danger-hover-decoration-color: currentColor;
+			--nwzac-action-font-weight: 400;
+		}
+
+		/* =========================================================
+		 * LINHA ATIVA
+		 * ======================================================= */
+
+		.wp-list-table tbody tr {
+			position: relative;
+			transition:
+				box-shadow 0.14s ease,
+				outline-color 0.14s ease;
+		}
+
+		.wp-list-table tbody tr:hover,
+		.wp-list-table tbody tr:focus-within {
+			box-shadow:
+				inset 4px 0 0 var(--nwzac-hover-dark),
+				inset 0 1px 0 var(--nwzac-hover-dark-soft),
+				inset 0 -1px 0 var(--nwzac-hover-dark-soft);
+		}
+
+		/*
+		 * Does not override colors applied to cells or rows by
+		 * status plugins.
+		 */
+		.wp-list-table tbody tr:hover > th,
+		.wp-list-table tbody tr:hover > td,
+		.wp-list-table tbody tr:focus-within > th,
+		.wp-list-table tbody tr:focus-within > td {
+			background-color: transparent;
+		}
+
+		.wp-list-table tbody tr:hover .row-title,
+		.wp-list-table tbody tr:focus-within .row-title {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 3px;
+		}
+
+		/* =========================================================
+		 * AÇÕES DA LINHA
+		 * ======================================================= */
+
+		.row-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			column-gap: var(--nwzac-row-action-gap);
+			row-gap: 3px;
+		}
+
+		/*
+		 * WordPress places the "|" separator as text inside the
+		 * <span> itself. Setting the span font-size to zero hides that
+		 * separator without removing or changing the native HTML.
+		 */
+		.row-actions > span {
+			display: inline-flex;
+			align-items: center;
+			margin: 0;
+			padding: 0;
+			font-size: 0;
+			line-height: 1;
+		}
+
+
+		/*
+		 * In the Media Library, the “Copy URL” button sits in the same
+		 * list as the links. The inline flow keeps both on the same
+		 * baseline; the separators stay hidden as in the
+		 * other admin lists.
+		 */
+		body.wp-admin.upload-php .row-actions {
+			display: block;
+			line-height: 1.5;
+		}
+
+		body.wp-admin.upload-php .row-actions > span {
+			display: inline;
+			align-items: initial;
+			font-size: 0;
+			line-height: 1.5;
+		}
+
+		body.wp-admin.upload-php .row-actions a,
+		body.wp-admin.upload-php .row-actions button,
+		body.wp-admin.upload-php .row-actions .button-link {
+			font-size: 13px;
+			line-height: 1.5;
+			vertical-align: baseline;
+		}
+
+
+		/* Uses the same gap as the other lists in the inline Media flow. */
+		body.wp-admin.upload-php .row-actions a,
+		body.wp-admin.upload-php .row-actions button,
+		body.wp-admin.upload-php .row-actions .button-link {
+			margin-right: var(--nwzac-row-action-gap);
+		}
+
+
+		/*
+		 * Reapplies the size only to the clickable control.
+		 * Includes <a> and <button class="button-link">, used by
+		 * "Quick Edit" in current WordPress versions.
+		 */
+		.row-actions a,
+		.row-actions button,
+		.row-actions .button-link {
+			display: inline-block;
+			box-sizing: border-box;
+			margin: 0;
+			padding: 2px 6px;
+			border: 1px solid transparent;
+			border-radius: 4px;
+			background: transparent;
+			box-shadow: none;
+			font-size: 13px;
+			font-weight: var(--nwzac-action-font-weight, 400);
+			line-height: 1.45;
+			text-decoration: none;
+			cursor: pointer;
+			vertical-align: middle;
+			transition:
+				background-color 0.14s ease,
+				color 0.14s ease,
+				box-shadow 0.14s ease,
+				transform 0.14s ease;
+		}
+
+		/*
+		 * Keeps the default look of links and buttons
+		 * before hover.
+		 */
+		.row-actions button,
+		.row-actions .button-link {
+			color: #2271b1;
+			-webkit-appearance: none;
+			appearance: none;
+		}
+
+		/*
+		 * Hover and focus: neutral charcoal, to contrast with
+		 * any status color applied to the row.
+		 */
+		/* Override WordPress common.css border:none on destructive hover;
+		 * retain the same 1px border and outer width in both states. */
+		body.wp-admin .row-actions a:hover,
+		body.wp-admin .row-actions a:focus-visible,
+		body.wp-admin .row-actions button:hover,
+		body.wp-admin .row-actions button:focus-visible,
+		body.wp-admin .row-actions .button-link:hover,
+		body.wp-admin .row-actions .button-link:focus-visible {
+			background: var(--nwzac-action-hover-background, var(--nwzac-hover-dark));
+			border: 1px solid var(--nwzac-action-hover-border, var(--nwzac-hover-dark));
+			color: var(--nwzac-action-hover-color, var(--nwzac-hover-text)) !important;
+			box-shadow: var(--nwzac-action-hover-shadow, 0 1px 3px rgba(0, 0, 0, 0.22));
+			text-decoration: var(--nwzac-action-hover-decoration, none);
+			text-decoration-color: var(--nwzac-action-hover-decoration-color, currentColor);
+			outline: none;
+		}
+
+		/*
+		 * Destructive actions.
+		 */
+		.row-actions .trash a,
+		.row-actions .trash button,
+		.row-actions .delete a,
+		.row-actions .delete button,
+		.row-actions .delete-permanently a,
+		.row-actions .delete-permanently button,
+		.row-actions .spam a,
+		.row-actions .spam button,
+		.row-actions a.submitdelete,
+		.row-actions a.delete {
+			--nwzac-action-hover-background: var(--nwzac-action-danger-hover-background, var(--nwzac-hover-danger));
+			--nwzac-action-hover-color: var(--nwzac-action-danger-hover-color, var(--nwzac-hover-text));
+			--nwzac-action-hover-border: var(--nwzac-action-danger-hover-border, var(--nwzac-hover-danger));
+			--nwzac-action-hover-shadow: var(--nwzac-action-danger-hover-shadow, 0 1px 3px rgba(0, 0, 0, 0.22));
+			--nwzac-action-hover-decoration: var(--nwzac-action-danger-hover-decoration, none);
+			--nwzac-action-hover-decoration-color: var(--nwzac-action-danger-hover-decoration-color, currentColor);
+		}
+
+		/* Estado pressionado. */
+		.row-actions a:active,
+		.row-actions button:active,
+		.row-actions .button-link:active {
+			transform: translateY(1px);
+			box-shadow: none;
+			filter: brightness(.9);
+		}
+
+		/*
+		 * Extra safety for action controls added
+		 * by plugins inside .row-actions.
+		 */
+		.row-actions button:not(:disabled),
+		.row-actions [role="button"]:not([aria-disabled="true"]) {
+			cursor: pointer;
+		}
+
+		/* =========================================================
+		 * ACESSIBILIDADE / MOVIMENTO
+		 * ======================================================= */
+
+		@media (prefers-reduced-motion: reduce) {
+			.wp-list-table tbody tr,
+			.row-actions a,
+			.row-actions button,
+			.row-actions .button-link {
+				transition: none !important;
+			}
+		}
+	
