@@ -22,7 +22,7 @@ Settings live under **Tools → NWZ Admin Control**.
 
 ## Requirements
 
-- WordPress 7.0 or later (tested up to 7.1)
+- WordPress 7.0 or later (tested up to 7.2)
 - PHP 8.3 or later
 - Single site (multisite was not validated)
 

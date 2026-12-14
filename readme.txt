@@ -2,9 +2,9 @@
 Contributors: brinsleyparagao
 Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ It was validated on single-site installations only.
 
 == Changelog ==
 
+= 1.7.2 =
+* Tested up to WordPress 7.2.
+* Custom login: the two buttons on the administration email check and on the password reset screen keep a 12 px gap, side by side or wrapped.
+
 = 1.7.1 =
 * License: GPLv2 or later, with the full license text in the LICENSE file. The 1.7.0 package declared the MIT license by mistake.
 
@@ -110,6 +114,9 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.7.2 =
+Spacing fix for the buttons on the administration email check. Settings are kept.
 
 = 1.7.1 =
 License restored to GPLv2 or later. No functional changes; settings are kept.

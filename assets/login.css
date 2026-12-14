@@ -245,6 +245,20 @@ body.login {
                 transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease, transform .08s ease;
             }
 
+            /* Two-button rows (admin email check, reset password): keep them spaced whether they sit side by side or wrap. */
+            body.login .admin-email__actions-primary,
+            body.login .reset-pass-submit {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 12px;
+            }
+
+            body.login .admin-email__actions-primary .button,
+            body.login .reset-pass-submit .button {
+                margin: 0 !important;
+            }
+
             body.login #login form .button:not(.button-primary):not(.wp-hide-pw):hover {
                 color: var(--nwzac-login-accent);
                 background: color-mix(in srgb, var(--nwzac-login-accent) 7%, #fff);

@@ -2,6 +2,13 @@
 
 All notable changes to NIBWOZ Admin Control. Versions follow the `Version` header of the plugin.
 
+## [1.7.2] - 2026-12-14
+### Changed
+- Tested up to WordPress 7.2.
+
+### Fixed
+- Custom login: the buttons on the administration email check (and on the password reset screen) no longer touch when they wrap to two lines; both rows keep a 12 px gap.
+
 ## [1.7.1] - 2026-12-06
 ### Fixed
 - License is GPL-2.0-or-later, with the full license text in `LICENSE`. The 1.7.0 package declared the MIT license by mistake.
@@ -41,6 +48,7 @@ All notable changes to NIBWOZ Admin Control. Versions follow the `Version` heade
 ### Fixed
 - Text on filled action highlights reaches 4.5:1 contrast when possible.
 
+[1.7.2]: ../../releases/tag/v1.7.2
 [1.7.1]: ../../releases/tag/v1.7.1
 [1.7.0]: ../../releases/tag/v1.7.0
 [1.6.0]: ../../releases/tag/v1.6.0
