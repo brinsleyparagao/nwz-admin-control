@@ -2,6 +2,7 @@
 # docs/, dev/, tests/, dist/, ZIP files and local settings stay out of the repository.
 /*
 !/.gitattributes
+!/.github/
 !/.gitignore
 !/CHANGELOG.md
 !/LICENSE

@@ -5,6 +5,7 @@
 
 # Repository and development files left out of `git archive` (the installation package).
 /.gitattributes export-ignore
+/.github export-ignore
 /.gitignore export-ignore
 /README.md export-ignore
 /CHANGELOG.md export-ignore

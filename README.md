@@ -41,7 +41,7 @@ Every module starts off and is turned on separately. The screens are under **Too
 | WordPress | 7.0 or later (tested up to 7.2) |
 | PHP | 8.3 or later |
 | Site type | Single site |
-| Latest release | 1.9.1 |
+| Latest release | 1.9.2 |
 
 ## Installation
 

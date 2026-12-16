@@ -4,7 +4,7 @@ Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ It was validated on single-site installations only.
 
 == Changelog ==
 
+= 1.9.2 =
+* Releases are published automatically from the version tag, with the installation package built from the tagged commit.
+
 = 1.9.1 =
 * The LICENSE file now holds the unchanged text of the GNU GPL v2; the copyright and font license notices are in the README.
 
@@ -125,6 +128,9 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.9.2 =
+Release process update only, no change to the plugin code. Data and settings are kept.
 
 = 1.9.1 =
 License file update only. Data and settings are kept.
