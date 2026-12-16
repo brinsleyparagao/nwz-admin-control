@@ -306,6 +306,8 @@ final class Core {
                 'position'=>'center',
                 'accent'=>'#0067C0',
                 'field_font'=>'variable',
+                'user_font_size'=>16,
+                'pass_font_size'=>17,
                 'shadow'=>true,
             ],
             'admin_menu_control'=>[
@@ -423,6 +425,8 @@ final class Core {
                 $features[]=sprintf(__('Login main color: %s.', 'nibwoz-admin-control'), $s['accent']);
                 /* translators: %s: font style. */
                 $features[]=sprintf(__('Field font: %s.', 'nibwoz-admin-control'), 'fixed'===$s['field_font'] ? __('fixed width', 'nibwoz-admin-control') : __('variable width', 'nibwoz-admin-control'));
+                /* translators: 1: username text size in pixels, 2: password text size in pixels. */
+                $features[]=sprintf(__('Field text size: username %1$d px, password %2$d px.', 'nibwoz-admin-control'), Modules\CustomLogin::font_size($s['user_font_size']), Modules\CustomLogin::font_size($s['pass_font_size']));
                 $features[]=__('Fixed "by NIBWOZ" signature.', 'nibwoz-admin-control');
                 /* translators: %s: destination after logout. */
                 if (!empty($s['route_enabled'])) { $features[]=sprintf(__('Redirect after logout: %s.', 'nibwoz-admin-control'), 'login'===$s['logout_redirect'] ? __('custom login', 'nibwoz-admin-control') : __('home page', 'nibwoz-admin-control')); }

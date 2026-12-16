@@ -351,7 +351,7 @@ final class AdminModules {
         echo '</select></label></div></fieldset>';
 
         echo '<fieldset class="nwzac-login-group"><legend>' . esc_html__('Login form', 'nibwoz-admin-control') . '</legend>';
-        self::toggle('nwzac_settings[custom_login][fluent_design]', !empty($s['fluent_design']), __('Apply Fluent Design to the form', 'nibwoz-admin-control'), [], '', __('The form width, the button color and the card shadow apply with Fluent Design on.', 'nibwoz-admin-control'));
+        self::toggle('nwzac_settings[custom_login][fluent_design]', !empty($s['fluent_design']), __('Apply Fluent Design to the form', 'nibwoz-admin-control'), [], '', __('The form width, the button color, the card shadow and the text size of the fields apply with Fluent Design on.', 'nibwoz-admin-control'));
         self::toggle('nwzac_settings[custom_login][show_logo]', !empty($s['show_logo']), __('Show an icon at the top of the screen', 'nibwoz-admin-control'), ['data-nwzac-login-show-logo' => true]);
         echo '<label>' . esc_html__('Icon shown', 'nibwoz-admin-control') . ' <select data-nwzac-login-icon-source name="nwzac_settings[custom_login][use_site_icon]">';
         self::options(['1' => __('Site icon (favicon)', 'nibwoz-admin-control'), '0' => __('WordPress default icon', 'nibwoz-admin-control')], $s['use_site_icon'] ? '1' : '0');
@@ -363,7 +363,11 @@ final class AdminModules {
         echo '<div class="nwzac-numeric-grid"><label>' . esc_html__('Form width (300 to 520 px)', 'nibwoz-admin-control') . '<br><input type="number" min="300" max="520" name="nwzac_settings[custom_login][width]" value="' . esc_attr((string) $s['width']) . '"></label>';
         echo '<label>' . esc_html__('Font of the username and password fields', 'nibwoz-admin-control') . ' <select data-nwzac-login-field-font name="nwzac_settings[custom_login][field_font]">';
         self::options(['variable' => __('Variable width', 'nibwoz-admin-control'), 'fixed' => __('Fixed width (monospace)', 'nibwoz-admin-control')], $s['field_font']);
-        echo '</select></label></div><label>' . esc_html__('Vertical position of the form', 'nibwoz-admin-control') . ' <select data-nwzac-login-position name="nwzac_settings[custom_login][position]">';
+        echo '</select></label>';
+        foreach (['user_font_size' => __('Username text size (16 to 24 px)', 'nibwoz-admin-control'), 'pass_font_size' => __('Password text size (16 to 24 px)', 'nibwoz-admin-control')] as $key => $label) {
+            echo '<label>' . esc_html($label) . '<br><input type="number" min="' . (int) CustomLogin::FONT_SIZE_MIN . '" max="' . (int) CustomLogin::FONT_SIZE_MAX . '" step="1" name="nwzac_settings[custom_login][' . esc_attr($key) . ']" value="' . esc_attr((string) CustomLogin::font_size($s[$key])) . '"></label>';
+        }
+        echo '</div><label>' . esc_html__('Vertical position of the form', 'nibwoz-admin-control') . ' <select data-nwzac-login-position name="nwzac_settings[custom_login][position]">';
         self::options(['top' => __('Top', 'nibwoz-admin-control'), 'center' => __('Center', 'nibwoz-admin-control'), 'bottom' => __('Bottom', 'nibwoz-admin-control')], $s['position']);
         echo '</select></label></fieldset>';
 

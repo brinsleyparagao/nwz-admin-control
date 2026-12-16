@@ -4,7 +4,7 @@ Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.7.2
+Stable tag: 1.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ The interface follows the NIBWOZ UI 1.4.0 kit, with fonts served by the plugin i
 
 * The plugin makes no requests to external services and sends no data or telemetry anywhere.
 * Settings are stored in the WordPress options table of your site.
-* The fonts used on the settings screen and on the login signature are bundled with the plugin (SIL Open Font License 1.1).
+* The fonts used on the settings screen and on the login signature are bundled with the plugin (SIL Open Font License 1.1). The password mask font is an original NIBWOZ drawing under GPLv2 or later.
 * When the Upload protection log is turned on, blocked uploads are recorded in a text file inside the uploads folder (`wp-content/uploads/nibwoz-admin-control/`), with a random file name and access rules for Apache and IIS. Each line holds the date in UTC, the file name, its extension and the reason. No IP address or user data is recorded. The log is limited to about 1 MB.
 * The "Insert code on the front end" feature outputs only the code an administrator pastes there; any external service loaded by that code is the administrator's choice and responsibility.
 * The About screen has links to the NIBWOZ website; nothing is loaded from them unless you click.
@@ -70,6 +70,17 @@ Deactivating always keeps the settings. Uninstalling deletes them only if "Delet
 It was validated on single-site installations only.
 
 == Changelog ==
+
+= 1.9.1 =
+* The LICENSE file now holds the unchanged text of the GNU GPL v2; the copyright and font license notices are in the README.
+
+= 1.9.0 =
+* Custom login: text size of the username and password fields, each from 16 to 24 px (16 px is the minimum that keeps phones from zooming in when the field is tapped). Defaults: 16 px and 17 px. Applies with Fluent Design on.
+* Custom login: the password keeps the same size when the show-password button reveals it.
+
+= 1.8.0 =
+* Custom login: with Fluent Design on, the password field shows asterisks instead of dots, in a text one point larger. The field stays a password field, so the show-password button and password managers keep working.
+* Bundled font: a 500-byte asterisk drawing used only for the password mask (original work, GPLv2 or later).
 
 = 1.7.2 =
 * Tested up to WordPress 7.2.
@@ -114,6 +125,15 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.9.1 =
+License file update only. Data and settings are kept.
+
+= 1.9.0 =
+New text size settings for the login fields. Settings are kept; the password text goes from 17.33 px to 17 px by default.
+
+= 1.8.0 =
+The login password field now shows asterisks when Fluent Design is on. Settings are kept.
 
 = 1.7.2 =
 Spacing fix for the buttons on the administration email check. Settings are kept.

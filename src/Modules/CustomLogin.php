@@ -20,8 +20,13 @@ final class CustomLogin {
         'position' => 'center',
         'accent' => '#0067C0',
         'field_font' => 'variable',
+        'user_font_size' => 16,
+        'pass_font_size' => 17,
         'shadow' => true,
     ];
+    // 16 px is the floor: iPhone Safari zooms the page on focus below it.
+    public const FONT_SIZE_MIN = 16;
+    public const FONT_SIZE_MAX = 24;
     private const ACCENT_PRESETS = [
         ['label'=>'Blue','color'=>'#0067C0'],
         ['label'=>'Red','color'=>'#D32F2F'],
@@ -95,7 +100,13 @@ final class CustomLogin {
         $clean['accent'] = is_string($input['accent'] ?? null) ? (sanitize_hex_color($input['accent']) ?: '#0067C0') : '#0067C0';
         $clean['background_strength'] = self::choice($input, 'background_strength', ['soft', 'medium', 'strong'], 'soft');
         $clean['field_font'] = self::choice($input, 'field_font', ['variable', 'fixed'], 'variable');
+        foreach (['user_font_size', 'pass_font_size'] as $key) {
+            $clean[$key] = self::font_size($input[$key] ?? self::DEFAULTS[$key]);
+        }
         return $clean;
+    }
+    public static function font_size($value): int {
+        return max(self::FONT_SIZE_MIN, min(self::FONT_SIZE_MAX, (int) (is_scalar($value) ? $value : self::FONT_SIZE_MIN)));
     }
     /** Value from the allow-list, or the default when it is missing or not allowed. */
     private static function choice(array $input, string $key, array $allowed, string $default): string {
@@ -198,7 +209,7 @@ final class CustomLogin {
         $shadow = $s['shadow'] ? '0 12px 38px rgba(0, 0, 0, .10), 0 2px 8px rgba(0, 0, 0, .05)' : 'none';
         $alignment = ['top'=>'flex-start', 'center'=>'center', 'bottom'=>'flex-end'][$s['position']] ?? 'center';
         $field_font = 'fixed' === $s['field_font'] ? 'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace' : 'system-ui,-apple-system,BlinkMacSystemFont,sans-serif';
-        return ':root{--nwzac-login-accent:' . esc_html($s['accent']) . ';--nwzac-login-width:' . (int) $s['width'] . 'px;--nwzac-login-shadow:' . esc_html($shadow) . ';--nwzac-login-align:' . esc_html($alignment) . ';--nwzac-login-field-font:' . esc_html($field_font) . '}body.login #login{display:flex;flex-direction:column;justify-content:var(--nwzac-login-align,center);min-height:calc(100vh - 104px);box-sizing:border-box}body.login:has(.language-switcher) #login{min-height:calc(100vh - 200px)!important}body.login form .input,body.login input[type=text],body.login input[type=email],body.login input[type=password]{font-family:var(--nwzac-login-field-font)!important}';
+        return ':root{--nwzac-login-accent:' . esc_html($s['accent']) . ';--nwzac-login-width:' . (int) $s['width'] . 'px;--nwzac-login-shadow:' . esc_html($shadow) . ';--nwzac-login-align:' . esc_html($alignment) . ';--nwzac-login-field-font:' . esc_html($field_font) . ';--nwzac-login-user-size:' . self::font_size($s['user_font_size']) . 'px;--nwzac-login-pass-size:' . self::font_size($s['pass_font_size']) . 'px}body.login #login{display:flex;flex-direction:column;justify-content:var(--nwzac-login-align,center);min-height:calc(100vh - 104px);box-sizing:border-box}body.login:has(.language-switcher) #login{min-height:calc(100vh - 200px)!important}body.login form .input,body.login input[type=text],body.login input[type=email],body.login input[type=password]{font-family:var(--nwzac-login-field-font)!important}';
     }
     /**
      * Settings-driven rules (icon, logo visibility, layout variables), printed after every login stylesheet.

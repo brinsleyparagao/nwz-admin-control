@@ -2,6 +2,20 @@
 
 All notable changes to NIBWOZ Admin Control. Versions follow the `Version` header of the plugin.
 
+## [1.9.1] - 2026-12-16
+### Changed
+- The LICENSE file now holds the unchanged text of the GNU GPL v2; the copyright and font license notices are in the README.
+
+## [1.9.0] - 2026-12-15
+### Added
+- Custom login: text size of the username and password fields, each from 16 to 24 px (defaults 16 and 17 px). 16 px is the floor because iPhone Safari zooms the page when a smaller field is tapped. Applies with Fluent Design on.
+### Changed
+- Custom login: the revealed password (show-password button) keeps the password text size; the default password size is 17 px instead of 17.33 px.
+
+## [1.8.0] - 2026-12-15
+### Added
+- Custom login: with Fluent Design on, the password field shows asterisks instead of dots, in a text one point larger. Done with a bundled 500-byte font that redraws only the bullet characters, so the field stays `type=password` (show-password button and password managers keep working). Browsers that ignore the font show the usual dots.
+
 ## [1.7.2] - 2026-12-14
 ### Changed
 - Tested up to WordPress 7.2.
@@ -48,6 +62,9 @@ All notable changes to NIBWOZ Admin Control. Versions follow the `Version` heade
 ### Fixed
 - Text on filled action highlights reaches 4.5:1 contrast when possible.
 
+[1.9.1]: ../../releases/tag/v1.9.1
+[1.9.0]: ../../releases/tag/v1.9.0
+[1.8.0]: ../../releases/tag/v1.8.0
 [1.7.2]: ../../releases/tag/v1.7.2
 [1.7.1]: ../../releases/tag/v1.7.1
 [1.7.0]: ../../releases/tag/v1.7.0
