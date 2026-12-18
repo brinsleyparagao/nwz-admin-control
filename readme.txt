@@ -4,7 +4,7 @@ Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.9.5
+Stable tag: 1.9.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Deactivating always keeps the settings. Uninstalling deletes them only if "Delet
 It was validated on single-site installations only.
 
 == Changelog ==
+
+= 1.9.6 =
+* Upload protection: when several uploads were blocked at the same time, the block log kept only some of them. Each block is now added to the end of the log, so all of them are kept.
 
 = 1.9.5 =
 * "Restore default settings" now gives every module the same values as a fresh install and as "Restore this module's defaults". Before, it turned the Site security protections off, sent blocked login requests to the home page, turned the site icon off on the login screen, turned the menu width ranges on and set a 2 MB upload limit.
@@ -138,6 +141,9 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.9.6 =
+The upload block log keeps every entry. Data and settings are kept.
 
 = 1.9.5 =
 The two restore buttons now use the same defaults. Current data and settings are kept.

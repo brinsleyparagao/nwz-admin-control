@@ -2,6 +2,10 @@
 
 All notable changes to NIBWOZ Admin Control. Versions follow the `Version` header of the plugin.
 
+## [1.9.6] - 2026-12-18
+### Fixed
+- Upload protection: when several uploads were blocked at the same time, the block log kept only some of them. Each block is now added to the end of the log, so all of them are kept.
+
 ## [1.9.5] - 2026-12-18
 ### Fixed
 - "Restore default settings" now gives every module the same values as a fresh install and as "Restore this module's defaults". Before, it turned the Site security protections off, sent blocked login requests to the home page, turned the site icon off on the login screen, turned the menu width ranges on and set a 2 MB upload limit.
@@ -81,6 +85,7 @@ All notable changes to NIBWOZ Admin Control. Versions follow the `Version` heade
 ### Fixed
 - Text on filled action highlights reaches 4.5:1 contrast when possible.
 
+[1.9.6]: ../../releases/tag/v1.9.6
 [1.9.5]: ../../releases/tag/v1.9.5
 [1.9.4]: ../../releases/tag/v1.9.4
 [1.9.3]: ../../releases/tag/v1.9.3

@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: NIBWOZ Admin Control 1.9.5\n"
+"Project-Id-Version: NIBWOZ Admin Control 1.9.6\n"
 "Report-Msgid-Bugs-To: https://nibwoz.com/\n"
-"POT-Creation-Date: 2026-12-18T15:57:26+00:00\n"
-"PO-Revision-Date: 2026-12-18 15:57+0000\n"
+"POT-Creation-Date: 2026-12-18T16:08:41+00:00\n"
+"PO-Revision-Date: 2026-12-18 16:08+0000\n"
 "Last-Translator: NIBWOZ <falecom@nibwoz.com>\n"
 "Language-Team: Português do Brasil\n"
 "Language: pt_BR\n"
@@ -1485,7 +1485,7 @@ msgstr ""
 "preservados."
 
 #: src/Core.php:126 src/Core.php:243 src/Core.php:253 src/Core.php:267
-#: src/Core.php:278 src/Modules/UploadGuard.php:510
+#: src/Core.php:278 src/Modules/UploadGuard.php:513
 msgid "You do not have permission to do this."
 msgstr "Você não tem permissão para fazer isso."
 
@@ -2070,22 +2070,22 @@ msgstr ""
 "UPLOAD BLOQUEADO — Não foi possível enviar o arquivo. Confira se o tipo de "
 "arquivo é permitido e se está dentro do limite de tamanho configurado."
 
-#: src/Modules/UploadGuard.php:516
+#: src/Modules/UploadGuard.php:519
 msgid "The log file does not exist yet or cannot be read."
 msgstr "O arquivo de log ainda não existe ou não pode ser lido."
 
 #. translators: %s: reason the upload was blocked.
-#: src/Modules/UploadGuard.php:529
+#: src/Modules/UploadGuard.php:532
 msgid "UPLOAD BLOCKED — %s"
 msgstr "UPLOAD BLOQUEADO — %s"
 
 #. translators: %s: file name.
-#: src/Modules/UploadGuard.php:681
+#: src/Modules/UploadGuard.php:684
 msgid "The file \"%s\" has no recognizable extension."
 msgstr "O arquivo \"%s\" não tem uma extensão reconhecível."
 
 #. translators: 1: file name, 2: file extension.
-#: src/Modules/UploadGuard.php:693
+#: src/Modules/UploadGuard.php:696
 msgid ""
 "The file \"%1$s\" uses the .%2$s extension, which is always blocked for "
 "security."
@@ -2094,7 +2094,7 @@ msgstr ""
 "segurança."
 
 #. translators: %s: file name.
-#: src/Modules/UploadGuard.php:701
+#: src/Modules/UploadGuard.php:704
 msgid ""
 "The file \"%s\" is an SVG, but SVG is disabled or the sanitizer is not "
 "available on the server."
@@ -2103,7 +2103,7 @@ msgstr ""
 "está disponível no servidor."
 
 #. translators: 1: file extension, 2: file name.
-#: src/Modules/UploadGuard.php:711
+#: src/Modules/UploadGuard.php:714
 msgid ""
 "The .%1$s type of the file \"%2$s\" is not listed in this site's upload "
 "policy."
@@ -2112,7 +2112,7 @@ msgstr ""
 "site."
 
 #. translators: 1: file name, 2: file extension.
-#: src/Modules/UploadGuard.php:724
+#: src/Modules/UploadGuard.php:727
 msgid ""
 "The file \"%1$s\" was not uploaded because .%2$s files are disabled on this "
 "site."
@@ -2121,7 +2121,7 @@ msgstr ""
 "neste site."
 
 #. translators: 1: file name, 2: file extension.
-#: src/Modules/UploadGuard.php:740
+#: src/Modules/UploadGuard.php:743
 msgid ""
 "The file \"%1$s\" contains the potentially dangerous extension \".%2$s\" in "
 "its name."
@@ -2130,12 +2130,12 @@ msgstr ""
 "nome."
 
 #. translators: 1: file name, 2: file size in MB, 3: size limit in MB.
-#: src/Modules/UploadGuard.php:759
+#: src/Modules/UploadGuard.php:762
 msgid "The file \"%1$s\" is %2$s MB. The limit on this site is %3$s MB."
 msgstr "O arquivo \"%1$s\" tem %2$s MB. O limite deste site é %3$s MB."
 
 #. translators: %s: file name.
-#: src/Modules/UploadGuard.php:771
+#: src/Modules/UploadGuard.php:774
 msgid ""
 "The SVG \"%s\" was refused by the safe sanitizer or exceeded the 8 MB SVG "
 "limit."
@@ -2144,12 +2144,12 @@ msgstr ""
 "MB para SVG."
 
 #. translators: 1: file name, 2: file extension.
-#: src/Modules/UploadGuard.php:784
+#: src/Modules/UploadGuard.php:787
 msgid "The content of the file \"%1$s\" is not a valid .%2$s image."
 msgstr "O conteúdo do arquivo \"%1$s\" não é uma imagem .%2$s válida."
 
 #. translators: %s: file name.
-#: src/Modules/UploadGuard.php:797
+#: src/Modules/UploadGuard.php:800
 msgid ""
 "The content of the file \"%s\" could not be validated. The server did not "
 "identify a real MIME type, so the upload was refused."
@@ -2158,7 +2158,7 @@ msgstr ""
 "identificou um tipo MIME real, então o upload foi recusado."
 
 #. translators: 1: file name, 2: detected MIME type, 3: file extension.
-#: src/Modules/UploadGuard.php:806
+#: src/Modules/UploadGuard.php:809
 msgid ""
 "The content of the file \"%1$s\" was identified as \"%2$s\", which does not "
 "match the .%3$s extension."
@@ -2167,15 +2167,15 @@ msgstr ""
 "corresponde à extensão .%3$s."
 
 #. translators: %s: comma-separated list of allowed file extensions.
-#: src/Modules/UploadGuard.php:865
+#: src/Modules/UploadGuard.php:868
 msgid "Formats allowed by Upload protection: %s."
 msgstr "Formatos liberados pela Proteção de uploads: %s."
 
-#: src/Modules/UploadGuard.php:867
+#: src/Modules/UploadGuard.php:870
 msgid "Upload protection does not allow any file type right now."
 msgstr "A Proteção de uploads não libera nenhum tipo de arquivo no momento."
 
 #. translators: %s: maximum file size in MB.
-#: src/Modules/UploadGuard.php:871
+#: src/Modules/UploadGuard.php:874
 msgid "Upload protection limit: %s MB per file."
 msgstr "Limite da Proteção de uploads: %s MB por arquivo."

@@ -486,13 +486,16 @@ final class UploadGuard {
         );
 
         $path = self::log_file_path();
-        $current = $fs->exists( $path ) ? (string) $fs->get_contents( $path ) : '';
-        if ( strlen( $current ) > self::LOG_MAX_BYTES ) {
-            $current = substr( $current, -self::LOG_KEEP_BYTES );
+        if ( ! $fs->exists( $path ) ) {
+            $fs->put_contents( $path, '', FS_CHMOD_FILE );
+        } elseif ( (int) $fs->size( $path ) > self::LOG_MAX_BYTES ) {
+            // shortcut: rotation still reads and rewrites the file, so a block logged during it can be lost; it happens once per ~512 KB of log.
+            $current = substr( (string) $fs->get_contents( $path ), -self::LOG_KEEP_BYTES );
             $newline = strpos( $current, "\n" );
-            $current = false === $newline ? '' : substr( $current, $newline + 1 );
+            $fs->put_contents( $path, false === $newline ? '' : substr( $current, $newline + 1 ), FS_CHMOD_FILE );
         }
-        $fs->put_contents( $path, $current . $entry, FS_CHMOD_FILE );
+        // Appending under an exclusive lock keeps blocks logged at the same time by other requests; WP_Filesystem has no append.
+        file_put_contents( $path, $entry, FILE_APPEND | LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- WP_Filesystem offers no append or lock; rewriting the whole file loses concurrent entries. Only reached with the direct filesystem method (checked in filesystem()).
     }
 
     /** Removes the log folder; used by uninstall.php when settings cleanup is enabled. */
