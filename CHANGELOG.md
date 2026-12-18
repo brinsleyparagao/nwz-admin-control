@@ -2,6 +2,13 @@
 
 All notable changes to NIBWOZ Admin Control. Versions follow the `Version` header of the plugin.
 
+## [1.9.4] - 2026-12-18
+### Fixed
+- Missed-schedule recovery: several page views at the same moment could publish the same overdue post more than once, repeating the notifications that other plugins send on publish. Only one run now works at a time.
+
+### Changed
+- Missed-schedule recovery: the time of the last run is loaded with the other site options, saving one database query per page view.
+
 ## [1.9.3] - 2026-12-18
 ### Fixed
 - With the hidden login address on, password links e-mailed from the dashboard (new user, "Send password reset") opened a 404 page. They now open the password form at the hidden address; public login links stay unchanged.
@@ -70,6 +77,7 @@ All notable changes to NIBWOZ Admin Control. Versions follow the `Version` heade
 ### Fixed
 - Text on filled action highlights reaches 4.5:1 contrast when possible.
 
+[1.9.4]: ../../releases/tag/v1.9.4
 [1.9.3]: ../../releases/tag/v1.9.3
 [1.9.2]: ../../releases/tag/v1.9.2
 [1.9.1]: ../../releases/tag/v1.9.1

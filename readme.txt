@@ -4,7 +4,7 @@ Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.9.3
+Stable tag: 1.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ It was validated on single-site installations only.
 
 == Changelog ==
 
+= 1.9.4 =
+* Missed-schedule recovery: several page views at the same moment could publish the same overdue post more than once, repeating the notifications that other plugins send on publish. Only one run now works at a time.
+* Missed-schedule recovery: the time of the last run is loaded with the other site options, saving one database query per page view.
+
 = 1.9.3 =
 * With the hidden login address on, password links e-mailed from the dashboard (new user, "Send password reset") opened a 404 page. They now open the password form at the hidden address; public login links stay unchanged.
 
@@ -131,6 +135,9 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.9.4 =
+Scheduled posts recovered by Site security are published only once. Data and settings are kept.
 
 = 1.9.3 =
 Fixes password links sent from the dashboard when the hidden login address is on. Data and settings are kept.

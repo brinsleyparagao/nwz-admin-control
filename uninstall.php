@@ -8,7 +8,7 @@
 if (!defined('WP_UNINSTALL_PLUGIN')) { exit; }
 
 wp_clear_scheduled_hook('nwzac_missed_schedule_recovery_event');
-delete_transient('nwzac_missed_schedule_lock');
+delete_option('nwzac_missed_schedule_lock');
 delete_option('nwzac_missed_schedule_last_run');
 
 $nibwoz_admin_control_lifecycle = get_option('nwzac_lifecycle', array());

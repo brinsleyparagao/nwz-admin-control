@@ -323,7 +323,7 @@ final class SiteSecurity {
     }
     public static function clear_recovery_schedule(): void {
         wp_clear_scheduled_hook(self::RECOVERY_HOOK);
-        delete_transient(self::RECOVERY_LOCK);
+        self::release_lock();
         delete_option(self::RECOVERY_LAST_RUN);
     }
     public static function recover_scheduled(): void {
@@ -332,8 +332,7 @@ final class SiteSecurity {
         $interval = $s['schedule_interval'];
         $grace = $s['schedule_grace'];
         $batch = $s['schedule_batch'];
-        if (get_transient(self::RECOVERY_LOCK)) { return; }
-        set_transient(self::RECOVERY_LOCK, 1, $interval);
+        if (!self::acquire_lock((int) $interval)) { return; }
         try {
             $threshold = gmdate('Y-m-d H:i:s', time() - $grace);
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh read of overdue scheduled posts; a cached result would defeat the recovery.
@@ -350,15 +349,34 @@ final class SiteSecurity {
                 if ($timestamp && $timestamp <= time() - $grace) { wp_publish_post($id); }
             }
         } finally {
-            delete_transient(self::RECOVERY_LOCK);
+            self::release_lock();
         }
+    }
+    /** One run at a time across processes: INSERT IGNORE creates the lock row atomically (add_option() checks first, then writes). */
+    private static function acquire_lock(int $ttl): bool {
+        global $wpdb;
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic lock row, the same pattern as WP_Upgrader::create_lock(); a cached read would defeat it.
+        if ($wpdb->query($wpdb->prepare('INSERT IGNORE INTO %i (option_name, option_value, autoload) VALUES (%s, %s, %s)', $wpdb->options, self::RECOVERY_LOCK, (string) time(), 'off'))) {
+            return true;
+        }
+        $since = (string) $wpdb->get_var($wpdb->prepare('SELECT option_value FROM %i WHERE option_name = %s', $wpdb->options, self::RECOVERY_LOCK));
+        if ((int) $since > time() - $ttl) { return false; }
+        // A run that crashed left its lock behind: take it over only if no other process did first.
+        $taken = 1 === (int) $wpdb->query($wpdb->prepare('UPDATE %i SET option_value = %s WHERE option_name = %s AND option_value = %s', $wpdb->options, (string) time(), self::RECOVERY_LOCK, $since));
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return $taken;
+    }
+    private static function release_lock(): void {
+        global $wpdb;
+        $wpdb->delete($wpdb->options, ['option_name' => self::RECOVERY_LOCK]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Lock row written directly above; it never goes through the options cache.
     }
     public static function maybe_recover_scheduled(): void {
         if (wp_doing_cron() || wp_doing_ajax()) { return; }
         $interval = self::settings()['schedule_interval'];
         $last = (int) get_option(self::RECOVERY_LAST_RUN, 0);
         if (time() - $last < $interval) { return; }
-        update_option(self::RECOVERY_LAST_RUN, time(), false);
+        // Autoloaded: it is read on every request, so it should come with the other options instead of its own query.
+        update_option(self::RECOVERY_LAST_RUN, time(), true);
         self::recover_scheduled();
     }
     public static function sort_plugins($plugins) {

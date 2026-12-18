@@ -3,7 +3,7 @@
  * Plugin Name:       NIBWOZ Admin Control
  * Plugin URI:        https://nibwoz.com/
  * Description:       Modular tools to customize and manage WordPress: custom login, admin menus, list columns, upload protection and site security.
- * Version:           1.9.3
+ * Version:           1.9.4
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            Brinsley Aragão / NIBWOZ
@@ -17,7 +17,7 @@ namespace NIBWOZ\AdminControl;
 
 if (!defined('ABSPATH')) { exit; }
 
-const VERSION = '1.9.3';
+const VERSION = '1.9.4';
 const FILE = __FILE__;
 
 add_action('init', static function (): void {
