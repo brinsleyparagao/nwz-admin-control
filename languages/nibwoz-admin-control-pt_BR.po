@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: NIBWOZ Admin Control 1.9.4\n"
+"Project-Id-Version: NIBWOZ Admin Control 1.9.5\n"
 "Report-Msgid-Bugs-To: https://nibwoz.com/\n"
-"POT-Creation-Date: 2026-12-16T02:05:36+00:00\n"
-"PO-Revision-Date: 2026-12-16 02:05+0000\n"
+"POT-Creation-Date: 2026-12-18T15:57:26+00:00\n"
+"PO-Revision-Date: 2026-12-18 15:57+0000\n"
 "Last-Translator: NIBWOZ <falecom@nibwoz.com>\n"
 "Language-Team: Português do Brasil\n"
 "Language: pt_BR\n"
@@ -200,7 +200,7 @@ msgstr ""
 msgid "Hide all widgets on the first visit"
 msgstr "Ocultar todos os widgets no primeiro acesso"
 
-#: src/AdminModules.php:119 src/Core.php:439
+#: src/AdminModules.php:119 src/Core.php:351
 msgid "Hide new widgets by default"
 msgstr "Ocultar novos widgets por padrão"
 
@@ -513,7 +513,7 @@ msgid "REST API"
 msgstr "API REST"
 
 #: src/AdminModules.php:270 src/AdminModules.php:284 src/AdminModules.php:285
-#: src/Core.php:400
+#: src/Core.php:312
 msgid "WordPress default"
 msgstr "Padrão do WordPress"
 
@@ -817,7 +817,7 @@ msgid "Site icon (favicon)"
 msgstr "Ícone do site (favicon)"
 
 #. translators: %s: icon source.
-#: src/AdminModules.php:357 src/Core.php:418
+#: src/AdminModules.php:357 src/Core.php:330
 msgid "WordPress default icon"
 msgstr "Ícone padrão do WordPress"
 
@@ -1151,7 +1151,7 @@ msgid "on"
 msgstr "ativo"
 
 #. translators: %s: size limit, such as "2.0 MB", or "off".
-#: src/AdminPage.php:146 src/Core.php:481
+#: src/AdminPage.php:146 src/Core.php:393
 msgid "off"
 msgstr "desligado"
 
@@ -1484,119 +1484,119 @@ msgstr ""
 "outros módulos, as preferências do WordPress e os arquivos de log serão "
 "preservados."
 
-#: src/Core.php:126 src/Core.php:243 src/Core.php:341 src/Core.php:355
-#: src/Core.php:366 src/Modules/UploadGuard.php:510
+#: src/Core.php:126 src/Core.php:243 src/Core.php:253 src/Core.php:267
+#: src/Core.php:278 src/Modules/UploadGuard.php:510
 msgid "You do not have permission to do this."
 msgstr "Você não tem permissão para fazer isso."
 
-#: src/Core.php:345
+#: src/Core.php:257
 msgid "Invalid module."
 msgstr "Módulo inválido."
 
-#: src/Core.php:380
+#: src/Core.php:292
 msgid "Colors list rows by publishing status."
 msgstr "Colore as linhas das listas conforme o status de publicação."
 
 #. translators: 1: appearance preset name, 2: hex color.
-#: src/Core.php:385
+#: src/Core.php:297
 msgid "General actions: %1$s preset, color %2$s."
 msgstr "Ações gerais: predefinição %1$s, cor %2$s."
 
 #. translators: 1: hex color, 2: font weight (400, 600 or 700).
-#: src/Core.php:387
+#: src/Core.php:299
 msgid "Destructive actions: color %1$s; font weight %2$s."
 msgstr "Ações destrutivas: cor %1$s; peso da fonte %2$s."
 
-#: src/Core.php:391
+#: src/Core.php:303
 msgid "Authors' public e-mail protected"
 msgstr "E-mail público dos autores protegido"
 
-#: src/Core.php:392
+#: src/Core.php:304
 msgid "Author enumeration blocked"
 msgstr "Enumeração de autores bloqueada"
 
-#: src/Core.php:393
+#: src/Core.php:305
 msgid "Author archives disabled"
 msgstr "Arquivos de autor desativados"
 
-#: src/Core.php:394
+#: src/Core.php:306
 msgid "Comments and pingbacks disabled"
 msgstr "Comentários e pingbacks desativados"
 
-#: src/Core.php:395
+#: src/Core.php:307
 msgid "XML-RPC blocked"
 msgstr "XML-RPC bloqueado"
 
-#: src/Core.php:396
+#: src/Core.php:308
 msgid "WordPress version hidden"
 msgstr "Versão do WordPress oculta"
 
-#: src/Core.php:397
+#: src/Core.php:309
 msgid "Missed scheduled posts recovery"
 msgstr "Recuperação de posts agendados perdidos"
 
-#: src/Core.php:398
+#: src/Core.php:310
 msgid "Active plugins listed first"
 msgstr "Plugins ativos listados primeiro"
 
-#: src/Core.php:400
+#: src/Core.php:312
 msgid "logged-in users only"
 msgstr "somente usuários conectados"
 
-#: src/Core.php:400
+#: src/Core.php:312
 msgid "blocked for logged-in users too"
 msgstr "bloqueada também para usuários conectados"
 
 #. translators: %s: REST API access mode.
-#: src/Core.php:402
+#: src/Core.php:314
 msgid "REST API: %s"
 msgstr "API REST: %s"
 
 #. translators: %s: editor type (classic or blocks).
-#: src/Core.php:404
+#: src/Core.php:316
 msgid "Content editor: %s"
 msgstr "Editor de conteúdo: %s"
 
 #. translators: %s: editor type (classic or blocks).
-#: src/Core.php:404 src/Core.php:406
+#: src/Core.php:316 src/Core.php:318
 msgid "classic"
 msgstr "clássico"
 
 #. translators: %s: editor type (classic or blocks).
-#: src/Core.php:404 src/Core.php:406
+#: src/Core.php:316 src/Core.php:318
 msgid "blocks"
 msgstr "blocos"
 
 #. translators: %s: editor type (classic or blocks).
-#: src/Core.php:406
+#: src/Core.php:318
 msgid "Widgets editor: %s"
 msgstr "Editor de widgets: %s"
 
 #. translators: 1: interval in seconds, 2: grace period in seconds, 3: batch
 #. size.
-#: src/Core.php:408
+#: src/Core.php:320
 msgid "Scheduling: interval %1$d s, grace %2$d s, batch %3$d"
 msgstr "Agendamento: intervalo de %1$d s, tolerância de %2$d s, lote de %3$d"
 
-#: src/Core.php:410
+#: src/Core.php:322
 msgid "head"
 msgstr "head"
 
-#: src/Core.php:410
+#: src/Core.php:322
 msgid "body"
 msgstr "body"
 
-#: src/Core.php:410
+#: src/Core.php:322
 msgid "footer"
 msgstr "rodapé"
 
 #. translators: %s: comma-separated list of page locations.
-#: src/Core.php:412
+#: src/Core.php:324
 msgid "Custom front-end code: %s."
 msgstr "Código personalizado no site público: %s."
 
 #. translators: 1: login path, 2: response for blocked requests.
-#: src/Core.php:416
+#: src/Core.php:328
 msgid ""
 "Custom route /%1$s active; default login requests from visitors get %2$s."
 msgstr ""
@@ -1604,193 +1604,193 @@ msgstr ""
 "recebem %2$s."
 
 #. translators: 1: login path, 2: response for blocked requests.
-#: src/Core.php:416
+#: src/Core.php:328
 msgid "a 404 page"
 msgstr "uma página 404"
 
 #. translators: 1: login path, 2: response for blocked requests.
-#: src/Core.php:416
+#: src/Core.php:328
 msgid "a redirect to the home page"
 msgstr "um redirecionamento para a página inicial"
 
 #. translators: %s: icon source.
-#: src/Core.php:418
+#: src/Core.php:330
 msgid "Icon on the login screen: %s."
 msgstr "Ícone na tela de login: %s."
 
 #. translators: %s: icon source.
-#: src/Core.php:418
+#: src/Core.php:330
 msgid "site icon"
 msgstr "ícone do site"
 
-#: src/Core.php:419
+#: src/Core.php:331
 msgid "Fluent appearance on."
 msgstr "Aparência Fluent ligada."
 
-#: src/Core.php:420
+#: src/Core.php:332
 msgid "soft"
 msgstr "suave"
 
-#: src/Core.php:420
+#: src/Core.php:332
 msgid "medium"
 msgstr "média"
 
-#: src/Core.php:420
+#: src/Core.php:332
 msgid "strong"
 msgstr "forte"
 
 #. translators: %s: background intensity.
-#: src/Core.php:422
+#: src/Core.php:334
 msgid "Colored background on (%s)."
 msgstr "Fundo colorido ligado (%s)."
 
-#: src/Core.php:423
+#: src/Core.php:335
 msgid "Form shadow on."
 msgstr "Sombra do formulário ligada."
 
 #. translators: %s: hex color.
-#: src/Core.php:425
+#: src/Core.php:337
 msgid "Login main color: %s."
 msgstr "Cor principal do login: %s."
 
 #. translators: %s: font style.
-#: src/Core.php:427
+#: src/Core.php:339
 msgid "Field font: %s."
 msgstr "Fonte dos campos: %s."
 
 #. translators: %s: font style.
-#: src/Core.php:427
+#: src/Core.php:339
 msgid "fixed width"
 msgstr "largura fixa"
 
 #. translators: %s: font style.
-#: src/Core.php:427
+#: src/Core.php:339
 msgid "variable width"
 msgstr "largura variável"
 
 #. translators: 1: username text size in pixels, 2: password text size in
 #. pixels.
-#: src/Core.php:429
+#: src/Core.php:341
 msgid "Field text size: username %1$d px, password %2$d px."
 msgstr "Tamanho do texto dos campos: usuário %1$d px, senha %2$d px."
 
-#: src/Core.php:430
+#: src/Core.php:342
 msgid "Fixed \"by NIBWOZ\" signature."
 msgstr "Assinatura fixa “por NIBWOZ”."
 
 #. translators: %s: destination after logout.
-#: src/Core.php:432
+#: src/Core.php:344
 msgid "Redirect after logout: %s."
 msgstr "Redirecionamento após sair: %s."
 
 #. translators: %s: destination after logout.
-#: src/Core.php:432
+#: src/Core.php:344
 msgid "custom login"
 msgstr "login personalizado"
 
 #. translators: %s: destination after logout.
-#: src/Core.php:432
+#: src/Core.php:344
 msgid "home page"
 msgstr "página inicial"
 
-#: src/Core.php:434
+#: src/Core.php:346
 msgid "Sets which side menu and toolbar items each user role sees."
 msgstr ""
 "Define quais itens do menu lateral e da barra de ferramentas cada função de "
 "usuário vê."
 
-#: src/Core.php:435
+#: src/Core.php:347
 msgid "The rules are visual and do not change access permissions."
 msgstr "As regras são visuais e não alteram permissões de acesso."
 
-#: src/Core.php:438
+#: src/Core.php:350
 msgid "Hide widgets on the first visit"
 msgstr "Ocultar widgets no primeiro acesso"
 
-#: src/Core.php:440
+#: src/Core.php:352
 msgid "Allow changes in Screen Options"
 msgstr "Permitir alterações em Opções de tela"
 
-#: src/Core.php:442
+#: src/Core.php:354
 msgid "Clear and restore actions for the cards on the Dashboard screen."
 msgstr "Ações para limpar e restaurar os cartões da tela do Painel."
 
-#: src/Core.php:445
+#: src/Core.php:357
 msgid "Large monitor"
 msgstr "Monitor grande"
 
-#: src/Core.php:445
+#: src/Core.php:357
 msgid "Desktop"
 msgstr "Desktop"
 
-#: src/Core.php:445
+#: src/Core.php:357
 msgid "Tablet"
 msgstr "Tablet"
 
-#: src/Core.php:445
+#: src/Core.php:357
 msgid "Mobile"
 msgstr "Celular"
 
 #. translators: 1: screen range name, 2: width in pixels.
-#: src/Core.php:447
+#: src/Core.php:359
 msgid "%1$s: %2$d px."
 msgstr "%1$s: %2$d px."
 
-#: src/Core.php:449
+#: src/Core.php:361
 msgid "Keeps the collapsed menu behavior."
 msgstr "Mantém o comportamento do menu recolhido."
 
-#: src/Core.php:452
+#: src/Core.php:364
 msgid "Columns adjusted on the Posts list."
 msgstr "Colunas ajustadas na lista de Posts."
 
-#: src/Core.php:453
+#: src/Core.php:365
 msgid "Columns adjusted on the Pages list."
 msgstr "Colunas ajustadas na lista de Páginas."
 
 #. translators: %s: comma-separated list of post type slugs.
-#: src/Core.php:455
+#: src/Core.php:367
 msgid "Additional content types: %s."
 msgstr "Tipos de conteúdo adicionais: %s."
 
-#: src/Core.php:456
+#: src/Core.php:368
 msgid "Secondary column widths calculated dynamically."
 msgstr "Larguras das colunas secundárias calculadas dinamicamente."
 
 #. translators: %s: comma-separated list of column names.
-#: src/Core.php:460
+#: src/Core.php:372
 msgid "Native columns hidden: %s."
 msgstr "Colunas nativas ocultas: %s."
 
 #. translators: %s: comma-separated list of SEO plugin names.
-#: src/Core.php:463
+#: src/Core.php:375
 msgid "SEO columns hidden: %s."
 msgstr "Colunas de SEO ocultas: %s."
 
 #. translators: %s: comma-separated list of column IDs.
-#: src/Core.php:465
+#: src/Core.php:377
 msgid "Custom column IDs hidden: %s."
 msgstr "IDs de colunas personalizadas ocultos: %s."
 
 #. translators: %s: allowed formats grouped by type.
-#: src/Core.php:476
+#: src/Core.php:388
 msgid "Allowed formats — %s."
 msgstr "Formatos liberados — %s."
 
-#: src/Core.php:477
+#: src/Core.php:389
 msgid "Real MIME type of the content validated."
 msgstr "Tipo MIME real do conteúdo validado."
 
-#: src/Core.php:478
+#: src/Core.php:390
 msgid "Dangerous extensions in the middle of the name blocked."
 msgstr "Extensões perigosas no meio do nome bloqueadas."
 
-#: src/Core.php:479
+#: src/Core.php:391
 msgid "Blocks recorded in the module log."
 msgstr "Bloqueios registrados no log do módulo."
 
 #. translators: %s: size limit, such as "2.0 MB", or "off".
-#: src/Core.php:481
+#: src/Core.php:393
 msgid "Extra size limit per file: %s."
 msgstr "Limite extra de tamanho por arquivo: %s."
 

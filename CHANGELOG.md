@@ -2,6 +2,10 @@
 
 All notable changes to NIBWOZ Admin Control. Versions follow the `Version` header of the plugin.
 
+## [1.9.5] - 2026-12-18
+### Fixed
+- "Restore default settings" now gives every module the same values as a fresh install and as "Restore this module's defaults". Before, it turned the Site security protections off, sent blocked login requests to the home page, turned the site icon off on the login screen, turned the menu width ranges on and set a 2 MB upload limit.
+
 ## [1.9.4] - 2026-12-18
 ### Fixed
 - Missed-schedule recovery: several page views at the same moment could publish the same overdue post more than once, repeating the notifications that other plugins send on publish. Only one run now works at a time.
@@ -77,6 +81,7 @@ All notable changes to NIBWOZ Admin Control. Versions follow the `Version` heade
 ### Fixed
 - Text on filled action highlights reaches 4.5:1 contrast when possible.
 
+[1.9.5]: ../../releases/tag/v1.9.5
 [1.9.4]: ../../releases/tag/v1.9.4
 [1.9.3]: ../../releases/tag/v1.9.3
 [1.9.2]: ../../releases/tag/v1.9.2

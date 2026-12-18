@@ -4,7 +4,7 @@ Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.9.4
+Stable tag: 1.9.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ It was validated on single-site installations only.
 
 == Changelog ==
 
+= 1.9.5 =
+* "Restore default settings" now gives every module the same values as a fresh install and as "Restore this module's defaults". Before, it turned the Site security protections off, sent blocked login requests to the home page, turned the site icon off on the login screen, turned the menu width ranges on and set a 2 MB upload limit.
+
 = 1.9.4 =
 * Missed-schedule recovery: several page views at the same moment could publish the same overdue post more than once, repeating the notifications that other plugins send on publish. Only one run now works at a time.
 * Missed-schedule recovery: the time of the last run is loaded with the other site options, saving one database query per page view.
@@ -135,6 +138,9 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.9.5 =
+The two restore buttons now use the same defaults. Current data and settings are kept.
 
 = 1.9.4 =
 Scheduled posts recovered by Site security are published only once. Data and settings are kept.

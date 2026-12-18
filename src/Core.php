@@ -242,100 +242,12 @@ final class Core {
     public static function reset(): void {
         if (!current_user_can('manage_options')) { wp_die(esc_html__('You do not have permission to do this.','nibwoz-admin-control')); }
         check_admin_referer('nwzac_reset');
-        foreach (self::factory_defaults() as $id=>$settings) {
-            if (!isset(self::MODULES[$id]) || empty(self::MODULES[$id]['ready'])) { continue; }
-            update_option(self::option_name($id), $settings, false);
+        // Same result as restoring each module: its option is removed, so it is off and shows the defaults of a fresh install.
+        foreach (self::MODULES as $id=>$meta) {
+            if (!empty($meta['ready'])) { delete_option(self::option_name($id)); }
         }
         \NIBWOZ\AdminControl\Modules\SiteSecurity::clear_recovery_schedule();
         self::redirect('reset', 'diagnostics');
-    }
-
-    /**
-     * Approved initial state for the “Restore settings” button.
-     * Every module is turned off; the stored values match the initial configuration
-     * reviewed on the screen, so no hidden option is left in a different state.
-     */
-    private static function factory_defaults(): array {
-        $roles = \NIBWOZ\AdminControl\Modules\AdminMenuControl::defaults();
-        $columns = \NIBWOZ\AdminControl\Modules\AdminSmartColumns::defaults();
-        $upload_extensions = \NIBWOZ\AdminControl\Modules\UploadGuard::default_extensions();
-
-        return [
-            'post_status_colors' => ['enabled'=>false],
-            'admin_action_hover' => array_merge(
-                ['enabled'=>false],
-                \NIBWOZ\AdminControl\Modules\AdminActionHover::DEFAULTS
-            ),
-            'site_security' => [
-                'enabled'=>false,
-                'protect_author_email'=>false,
-                'protect_author_slug'=>false,
-                'disable_author_archives'=>false,
-                'disable_comments'=>false,
-                'rest_mode'=>'public_only',
-                'disable_xmlrpc'=>false,
-                'hide_wp_version'=>false,
-                'missed_schedule_recovery'=>false,
-                'schedule_interval'=>300,
-                'schedule_grace'=>60,
-                'schedule_batch'=>20,
-                'sort_plugins'=>false,
-                'editor_mode'=>'default',
-                'widgets_mode'=>'default',
-                'code_head'=>'',
-                'code_body'=>'',
-                'code_footer'=>'',
-                'code_head_priority'=>10,
-                'code_body_priority'=>10,
-                'code_footer_priority'=>10,
-            ],
-            'custom_login' => [
-                'enabled'=>false,
-                'route_enabled'=>false,
-                'slug'=>'painel',
-                'block_response'=>'home',
-                'logout_redirect'=>'home',
-                'show_logo'=>true,
-                'use_site_icon'=>false,
-                'icon_size'=>100,
-                'icon_radius'=>'small',
-                'fluent_design'=>true,
-                'colored_background'=>true,
-                'background_strength'=>'soft',
-                'width'=>340,
-                'position'=>'center',
-                'accent'=>'#0067C0',
-                'field_font'=>'variable',
-                'user_font_size'=>16,
-                'pass_font_size'=>17,
-                'shadow'=>true,
-            ],
-            'admin_menu_control'=>[
-                'enabled'=>false,
-                'debug'=>false,
-                'roles'=>$roles,
-            ],
-            'dashboard_default_hidden'=>[
-                'enabled'=>false,
-                'hide_all_default'=>true,
-                'hide_new_widgets'=>true,
-                'allow_user_changes'=>true,
-            ],
-            'admin_menu_width'=>[
-                'enabled'=>false,
-                'large'=>['enabled'=>true,'width'=>160],
-                'desktop'=>['enabled'=>true,'width'=>160],
-                'tablet'=>['enabled'=>true,'width'=>160],
-                'mobile'=>['enabled'=>true,'width'=>160],
-                'preserve_collapsed'=>true,
-            ],
-            'admin_smart_columns'=>array_merge(['enabled'=>false], $columns),
-            'upload_guard'=>array_merge(
-                ['enabled'=>false],
-                \NIBWOZ\AdminControl\Modules\UploadGuard::default_config(),
-                ['extensions'=>$upload_extensions,'max_size_mb'=>2]
-            ),
-        ];
     }
     public static function reset_module(): void {
         if (!current_user_can('manage_options')) { wp_die(esc_html__('You do not have permission to do this.','nibwoz-admin-control')); }
