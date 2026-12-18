@@ -2,6 +2,10 @@
 
 All notable changes to NIBWOZ Admin Control. Versions follow the `Version` header of the plugin.
 
+## [1.9.3] - 2026-12-18
+### Fixed
+- With the hidden login address on, password links e-mailed from the dashboard (new user, "Send password reset") opened a 404 page. They now open the password form at the hidden address; public login links stay unchanged.
+
 ## [1.9.2] - 2026-12-16
 ### Added
 - Releases are published automatically from the version tag, with the installation package built from the tagged commit.
@@ -66,6 +70,7 @@ All notable changes to NIBWOZ Admin Control. Versions follow the `Version` heade
 ### Fixed
 - Text on filled action highlights reaches 4.5:1 contrast when possible.
 
+[1.9.3]: ../../releases/tag/v1.9.3
 [1.9.2]: ../../releases/tag/v1.9.2
 [1.9.1]: ../../releases/tag/v1.9.1
 [1.9.0]: ../../releases/tag/v1.9.0

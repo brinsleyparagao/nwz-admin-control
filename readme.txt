@@ -4,7 +4,7 @@ Tags: admin, login, security, uploads, dashboard
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ It was validated on single-site installations only.
 
 == Changelog ==
 
+= 1.9.3 =
+* With the hidden login address on, password links e-mailed from the dashboard (new user, "Send password reset") opened a 404 page. They now open the password form at the hidden address; public login links stay unchanged.
+
 = 1.9.2 =
 * Releases are published automatically from the version tag, with the installation package built from the tagged commit.
 
@@ -128,6 +131,9 @@ It was validated on single-site installations only.
 * Upload block log stored in the uploads folder with a random name and size rotation.
 
 == Upgrade Notice ==
+
+= 1.9.3 =
+Fixes password links sent from the dashboard when the hidden login address is on. Data and settings are kept.
 
 = 1.9.2 =
 Release process update only, no change to the plugin code. Data and settings are kept.

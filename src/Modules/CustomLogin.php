@@ -243,9 +243,15 @@ final class CustomLogin {
         return self::request_path() === self::path(self::custom_url()) || defined('NIBWOZ_CUSTOM_LOGIN_REQUEST');
     }
     private static function rewrite_login_path($url, $path) {
-        if (!self::context() || !is_string($path) || 0 !== stripos(ltrim($path, '/'), 'wp-login.php')) { return $url; }
+        if (!is_string($path) || 0 !== stripos(ltrim($path, '/'), 'wp-login.php')) { return $url; }
         $query = wp_parse_url($url, PHP_URL_QUERY);
+        // Password links e-mailed from the dashboard are built outside the hidden address; they carry a secret key, so they do not reveal it publicly.
+        if (!self::context() && !self::is_password_link(is_string($query) ? $query : '')) { return $url; }
         return self::custom_url() . (is_string($query) && $query !== '' ? '?' . $query : '');
+    }
+    private static function is_password_link(string $query): bool {
+        parse_str($query, $args);
+        return isset($args['action']) && in_array($args['action'], ['rp', 'resetpass'], true);
     }
     public static function filter_site_url($url, $path, $scheme, $blog_id) { return self::rewrite_login_path($url, $path); }
     public static function filter_network_site_url($url, $path, $scheme) { return self::rewrite_login_path($url, $path); }
